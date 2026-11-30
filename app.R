@@ -79,7 +79,7 @@ fill_sub_ele_inputs_from_row <- function(session, r) {
 
 # Indicador visual de pasos del asistente (1 a 6)
 wizard_header <- function(step) {
-  lbls <- c("ITBIS", "Renta", "Subsidio", "Compensación",
+  lbls <- c("ITBIS", "Renta", "Subsidios", "Compensación",
             "Revisar", "Simular")
   tags$div(
     class = "d-flex align-items-center gap-2 mb-3 flex-wrap",
@@ -394,7 +394,7 @@ sgas_aviso_ui <- function(class = "mb-3", editar = TRUE,
     "decisiones sin antes actualizar los precios y los montos con información ",
     "actual.",
     if (editar) " Puede ingresar precios actuales en esta pantalla."
-    else " Los precios se ajustan en la pantalla 3 · Subsidio."
+    else " Los precios se ajustan en la pantalla 3 · Subsidios."
   )
 }
 
@@ -752,7 +752,7 @@ ui <- page_navbar(
                       "<strong>componente</strong>."))),
         tags$img(src = "img/pantallas.png", class = "img-fluid mx-auto d-block",
                  style = "max-height:240px;",
-                 alt = paste("Seis pantallas en secuencia: ITBIS, Renta, Subsidio y",
+                 alt = paste("Seis pantallas en secuencia: ITBIS, Renta, Subsidios y",
                              "Compensación definen componentes; Revisar compone",
                              "escenarios; Simular muestra resultados.")),
         tags$ul(class = "list-unstyled mt-3",
@@ -760,7 +760,7 @@ ui <- page_navbar(
                   "tasas por producto, por grupo, subclase o variedad."),
           tags$li(tags$strong("2 · Renta: "),
                   "escala del ISR personal por tramos (opcional)."),
-          tags$li(tags$strong("3 · Subsidio: "),
+          tags$li(tags$strong("3 · Subsidios: "),
                   "subsidio eléctrico por distribuidora y subsidio a combustibles ",
                   "por galón, con período y precios ajustables (opcionales)."),
           tags$li(tags$strong("4 · Compensación: "),
@@ -792,7 +792,7 @@ ui <- page_navbar(
       ),
       sgas_aviso_ui(class = "mt-3", editar = FALSE,
                     titulo = paste0("Aviso sobre el módulo de subsidio a combustibles ",
-                                    "(pantalla 3 · Subsidio): fines ilustrativos. ")),
+                                    "(pantalla 3 · Subsidios): fines ilustrativos. ")),
       p(class = "small",
         "Instructivo completo, instalación y descarga: ",
         tags$a(href = "https://renatovargas.github.io/simfi-rd/instructivo.html",
@@ -992,7 +992,7 @@ ui <- page_navbar(
 
   # Pantalla 3: Subsidio eléctrico
   nav_panel(
-    title = "3 · Subsidio",
+    title = "3 · Subsidios",
     icon  = icon("bolt"),
     div(class = "container-fluid py-2 dom-par-card",
       wizard_header(3L),
@@ -1193,7 +1193,7 @@ ui <- page_navbar(
           column(3, selectInput("compose_isr", "Renta",
                                 choices = c("Parámetros pre-reforma (referencia)" = "__ref__"),
                                 width = "100%")),
-          column(3, selectInput("compose_sub", "Subsidio",
+          column(3, selectInput("compose_sub", "Subsidios",
                                 choices = c("Parámetros pre-reforma (referencia)" = "__ref__"),
                                 width = "100%")),
           column(3, selectInput("compose_comp", "Compensación",
@@ -1985,10 +1985,10 @@ server <- function(input, output, session) {
   observeEvent(input$nav_0_next,    go_to("1 · ITBIS"))
   observeEvent(input$nav_1_next,    go_to("2 · Renta"))
   observeEvent(input$nav_2_prev,    go_to("1 · ITBIS"))
-  observeEvent(input$nav_2_next,    go_to("3 · Subsidio"))
+  observeEvent(input$nav_2_next,    go_to("3 · Subsidios"))
   observeEvent(input$nav_3_prev,    go_to("2 · Renta"))
   observeEvent(input$nav_3_next,    go_to("4 · Compensación"))
-  observeEvent(input$nav_4_prev,    go_to("3 · Subsidio"))
+  observeEvent(input$nav_4_prev,    go_to("3 · Subsidios"))
   observeEvent(input$nav_4_next,    go_to("5 · Revisar"))
   observeEvent(input$nav_5_prev,    go_to("4 · Compensación"))
   observeEvent(input$nav_5_next,    go_to("6 · Simular"))
@@ -2977,7 +2977,7 @@ server <- function(input, output, session) {
                            column_tooltips = summ_col_tooltips())
     })
   }
-  output$dash_plot_gini  <- mk_comb01("desr", 4, "Índice de Gini", 1)
+  output$dash_plot_gini  <- mk_comb01("desr", 4, "Coeficiente de Gini", 1)
   output$dash_plot_dgini <- mk_desr_plot(2, "Δ Gini", "Δ Gini")
   output$dash_plot_palma <- mk_desr_plot(3, "Índice de Palma", "Palma")
   output$dash_plot_theil <- mk_desr_plot(4, "Índice de Theil", "Theil")

@@ -17,7 +17,7 @@ La app se corre en su propia computadora y no requiere un servidor Shiny. Esta p
 ::: {.callout-warning}
 ## Subsidio a combustibles: módulo con fines ilustrativos
 
-Los precios, el calendario del subsidio y los patrones de consumo de combustibles que usa la app corresponden a 2025, los datos más recientes disponibles al construir la herramienta. Por la volatilidad del mercado de combustibles, las condiciones de precios han cambiado de forma sustancial desde entonces. Los resultados de este módulo ilustran el método y el orden de magnitud de los efectos; no son una estimación vigente del costo fiscal ni del efecto distributivo de un subsidio, y no deben usarse para tomar decisiones sin antes actualizar los precios y los montos con información actual. La pantalla «3 · Subsidio» permite ingresar precios actuales.
+Los precios, el calendario del subsidio y los patrones de consumo de combustibles que usa la app corresponden a 2025, los datos más recientes disponibles al construir la herramienta. Por la volatilidad del mercado de combustibles, las condiciones de precios han cambiado de forma sustancial desde entonces. Los resultados de este módulo ilustran el método y el orden de magnitud de los efectos; no son una estimación vigente del costo fiscal ni del efecto distributivo de un subsidio, y no deben usarse para tomar decisiones sin antes actualizar los precios y los montos con información actual. La pantalla «3 · Subsidios» permite ingresar precios actuales.
 :::
 
 ## Requisitos e instalación
@@ -60,7 +60,7 @@ La app guía el trabajo en seis pantallas que se recorren con los botones **Ante
 |---|---|
 | **1 · ITBIS** | Tasas por producto, modificables por grupo, subclase o variedad individual. |
 | **2 · Renta** | Escala del ISR personal: opcional, personalizable por tramos (límites y tasas). |
-| **3 · Subsidio** | Subsidio eléctrico por distribuidora (bloques y tarifas) y subsidio a combustibles por galón: ambos opcionales. |
+| **3 · Subsidios** | Subsidio eléctrico por distribuidora (bloques y tarifas) y subsidio a combustibles por galón: ambos opcionales. |
 | **4 · Compensación** | Transferencia compensatoria posterior a la reforma: opcional, con grupos y métodos de focalización. |
 | **5 · Revisar** | Biblioteca de componentes guardados, compositor de escenarios y exportación / importación en Excel. |
 | **6 · Simular** | Ejecuta los escenarios marcados y muestra pobreza, desigualdad, incidencia y efecto fiscal. |
